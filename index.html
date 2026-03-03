@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tokyo Jujutsu: Ginza Line Fare Guide</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Google Sans', sans-serif;
+      background-image: url('https://miro.medium.com/0*Ig2a1abnTQ1gIlog');
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    header {
+      background-color: #b22222;
+      color: white;
+      padding: 24px 0;
+    }
+    .fare-box {
+      background-color: #e3e1e1;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    footer {
+      background-color: #222;
+      color: #ddd;
+      padding: 16px 0;
+      font-size: 14.5px;
+      margin-top: 32px;
+    }
+    .discount-buttons button {
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .crimson-button {
+      background-color: #b22222;
+      color: white;
+      border-radius: 8px;
+    }
+    .button-hover-outline {
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .button-hover-outline:hover {
+      border-color: #b22222
+    }
+  </style>
+</head>
+<body> <!--Start of the actual script-->
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a href="index.html">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUnBXaRA0fqUvR_JtzfY3qp570Mw1lMFr-vw&s" alt="Logo" width="50" height="50" class="rounded-circle" style="margin-right: 8px;">
+      </a>
+      <a class="navbar-brand" href="#">Tokyo Jujutsu Navigation</a>
+        <ul class="navbar-nav ms-auto"> <!--Opens the unordered list!-->
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li> <!--Sends you to the home page (index)-->
+          <li class="nav-item"><a class="nav-link" href="#fareCalculator">Fare Matrix</a></li> <!--Makes you scroll down to the Fare Matrix section-->
+          <li class="nav-item"><a class="nav-link" href="https://www.tokyometro.jp/lang_en/station/line_ginza/index.html">Schedule</a></li> <!--Sends you to the schedule page (the actual one from the official Tokyo Metro)-->
+          <li class="nav-item"><a class="nav-link" href="https://www.tokyometro.jp/lang_en/support/index.html">Help</a></li> <!--Sends you to the inquiries page of the actual Tokyo Metro-->
+          <li class="nav-item"><a class="nav-link btn crimson-button button-hover-outline ms-lg-2" href="page2.html">Create Account</a></li> <!--Sends you to page 2 (create account page)-->
+        </ul> <!--Closes the unordered list!-->
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <h1>Tokyo Metro Ginza Line Fare Guide</h1>
+      <p style="font-size: 17.5px; letter-spacing: 4px;" class="mb-2">|| 東京メトロ銀座線運賃案内</p>
+      <p>
+        The Ginza Line runs from Shibuya (G01) to Asakusa (G19) over about 14.3 km with 19 stations.
+      </p>
+      <p style="font-size: 15px;" class="mb-0">|| 銀座線は、渋谷（G01）から浅草（G19）まで、全長約14.3km、19駅を運行しています。</p>
+    </div>
+  </header>
+
+  <main class="py-4">
+    <div class="container rounded bg-light">
+
+    <br>
+
+      <section class="mb-4">
+        <h2>How the Train Fare is Computed || 電車運賃の計算方法</h2>
+        <p>
+          Tokyo Metro uses distance-based fares. This guide estimates the distance between any two Ginza Line stations using the real total line length and applies official distance fare bands. <br>
+          || 東京メトロは距離制運賃を採用しています。このガイドでは、銀座線の実際の総延長を使用して 2 つの駅間の距離を推定し、公定距離運賃帯を適用します。
+        </p>
+        <ul>
+          <li>Total line length (Shibuya–Asakusa): 14.3 km.</li>
+          <li>Number of segments: 18 (between 19 stations).</li>
+          <li>1–6 km: ¥180; 7–11 km: ¥210; 12–19 km: ¥260 (adult regular tickets).</li>
+          <li>Available Discounts: 20% off for Senior, PWD, and Students.</li>
+        </ul>
+      </section>
+
+      <section id="fareCalculator">
+        <h2 class="mb-3">Station-to-Station Fare Calculator || 駅間運賃計算機</h2>
+        <div class="fare-box">
+          <form onsubmit="event.preventDefault(); computeGinzaFare();">  <!--Just stops the page from reloading and calls the fare computation-->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="startStation" class="form-label">Origin Station || 起点駅</label>
+                <select id="startStation" class="form-select"></select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="endStation" class="form-label">Destination Station || 目的地駅</label>
+                <select id="endStation" class="form-select"></select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn crimson-button button-hover-outline mb-3">Show Distance and Fare || 距離と運賃を表示</button>
+          </form>
+
+          <div class="discount-buttons mb-3">
+            <span class="me-2">Apply Discount || 割引を適用する :</span>
+            <button class="btn btn-outline-secondary btn-sm" onclick="setDiscount(0)">None</button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="setDiscount(0.20)">Senior</button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="setDiscount(0.20)">PWD</button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="setDiscount(0.20)">Student</button>
+          </div>
+
+          <hr>
+          <h5>Result || 結果</h5>
+          <div id="fareOutput">
+            <p class="text-muted mb-0">
+              Choose your origin and destination, then click "Show Distance and Fare". You can then apply a discount. <br>
+              || 出発地と目的地を選択し、「距離と運賃を表示」をクリックします。その後、割引を適用できます。
+            </p>
+          </div>
+        </div>
+      </section>
+
+    <br>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between">
+      <div>
+        <div><strong>Developed by:</strong> Carlos Borromeo, Philip Ponce, & Princess Schwab</div>
+        <div><strong>Grade & Section:</strong> 9 - Topaz</div>
+      </div>
+      <div class="mt-2 mt-md-0">
+        <div><strong>Source:</strong> Tokyo Metro – Ginza Line and Regular Tickets, W3Schools</div>
+        <a href="https://docs.google.com/document/d/11bVhztiSk-hakE4X07wRCpIgcl5mDJ3oifh3dge8uK8/edit?usp=sharing" class="link-light" target="_blank" rel="noopener">
+          Sources
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const lineLengthKm = 14.3; // Length of Shibuya to Asakusa
+    const segments = 18; // Number of segments
+    let currentDiscountRate = 0; // Sets discount rate to 0
+
+    const ginzaStations = [ // Just an array to assign codes and names
+      { code: "G01", name: "Shibuya || 渋谷" },
+      { code: "G02", name: "Omote-sando || 表参道" },
+      { code: "G03", name: "Gaiemmae || 外苑前" },
+      { code: "G04", name: "Aoyama-itchome || 青山一丁目" },
+      { code: "G05", name: "Akasaka-mitsuke || 赤坂見附" },
+      { code: "G06", name: "Tameike-sanno || 溜池山王" },
+      { code: "G07", name: "Toranomon || 虎ノ門" },
+      { code: "G08", name: "Shimbashi || 新橋" },
+      { code: "G09", name: "Ginza || 銀座" },
+      { code: "G10", name: "Kyobashi || 京橋" },
+      { code: "G11", name: "Nihombashi || 日本橋" },
+      { code: "G12", name: "Mitsukoshimae || 三越前" },
+      { code: "G13", name: "Kanda || 神田" },
+      { code: "G14", name: "Suehirocho || 末広町" },
+      { code: "G15", name: "Ueno-hirokoji || 上野広小路" },
+      { code: "G16", name: "Ueno || 上野" },
+      { code: "G17", name: "Inaricho || 稲荷町" },
+      { code: "G18", name: "Tawaramachi || 田原町" },
+      { code: "G19", name: "Asakusa || 浅草" }
+    ];
+
+    function populateStationSelects() { // This thing is just so that its easy to add or remove stations. We used this when we didn't know if we wanted to use all stations or just some stations from the Ginza line. It's called at the end of the script so that the dropdowns fill when the page loads.
+      const startSelect = document.getElementById("startStation");
+      const endSelect = document.getElementById("endStation");
+
+      ginzaStations.forEach(st => {
+        const option1 = document.createElement("option");
+        option1.value = st.code;
+        option1.textContent = st.name + " (" + st.code + ")";
+        startSelect.appendChild(option1);
+
+        const option2 = document.createElement("option");
+        option2.value = st.code;
+        option2.textContent = st.name + " (" + st.code + ")";
+        endSelect.appendChild(option2);
+      });
+    }
+
+    function setDiscount(rate) { // Click discount button --> calls the set discount rate (0.20 for all discounts)
+      currentDiscountRate = rate;
+      recomputeIfPossible(); // Calls from line 277 to instantly recalculate fare with discount if stations are already selected
+    }
+
+    function computeGinzaFare() {
+      const startCode = document.getElementById("startStation").value; // Reads the selected values from the two dropdowns (startStation and endStation)
+      const endCode = document.getElementById("endStation").value;
+
+      if (startCode === endCode) { // If they're the same, it prompts you with an alert and returns
+        alert("Origin and destination must be different.");
+        return;
+      }
+
+      const startIndex = ginzaStations.findIndex(st => st.code === startCode);  // Find each station's index from the array (0-18)
+      const endIndex = ginzaStations.findIndex(st => st.code === endCode);
+
+      if (startIndex === -1 || endIndex === -1) {
+        alert("Station not found.");
+        return;
+      }
+
+      const stops = Math.abs(endIndex - startIndex); // How many segments between them
+
+      const distance = Math.round((stops / segments) * lineLengthKm * 10) / 10; // Fraction of the line times the total distance; rounded to one decimal place
+
+      const baseFare = getBaseFare(distance); // Gets base fare for that distance
+      const fareInfo = applyDiscount(baseFare, currentDiscountRate); // Applies discount via applyDiscount
+
+      const startName = ginzaStations[startIndex].name; 
+      const endName = ginzaStations[endIndex].name;
+
+      showResult(startName, startCode, endName, endCode, distance, baseFare, fareInfo); // Just show everything (update the HTML)
+    }
+
+    function getBaseFare(distanceKm) { // Uses the actual Tokyo Metro fare bands; checks distance and returns the price
+      if (distanceKm <= 6) return 180;
+      if (distanceKm <= 11) return 210;
+      if (distanceKm <= 19) return 260;
+      return 260;
+    }
+
+    function applyDiscount(baseFare, discountRate) {
+      let discountAmount = 0;
+      let finalFare = baseFare;
+
+      if (discountRate > 0) { // For example, if discount rate is 20%, it subtracts 20% of baseFare
+        discountAmount = baseFare * discountRate;
+        finalFare = baseFare - discountAmount;
+      }
+
+      finalFare = Math.round(finalFare); // These two round both numbers off
+      discountAmount = Math.round(discountAmount);
+
+      return { // Returns with final fare and discount amount
+        finalFare,
+        discountAmount,
+        discountRate
+      };
+    }
+
+    function showResult(startName, startCode, endName, endCode, distance, baseFare, fareInfo) { // Pretty much just makes text appear showing information about the fare and the distance
+      const discountLabel = fareInfo.discountRate > 0
+        ? (fareInfo.discountRate * 100) + "% discount applied"
+        : "No discount";
+
+      const html = `
+        <p><strong>From || から:</strong> ${startName} (${startCode})</p>
+        <p><strong>To || に:</strong> ${endName} (${endCode})</p>
+        <p><strong>Estimated Distance along Ginza Line || 銀座線沿線の推定距離:</strong> ${distance} km</p>
+        <p><strong>Base Tokyo Metro Fare (adult) || 東京メトロ基本運賃（大人):</strong> ¥${baseFare}</p>
+        <p><strong>Discount || 割引:</strong> ¥${fareInfo.discountAmount} (${discountLabel})</p>
+        <h4 class="mt-2" style="color: #b22222;">Estimated Ticket Price || チケット料金の目安: <strong><u>¥${fareInfo.finalFare}</u></strong></h4>
+      `; // SUPER long string of HTML with info about everything
+
+      document.getElementById("fareOutput").innerHTML = html;
+    }
+
+    function recomputeIfPossible() { // Just recomputes the fare immediately if the "Show Distance and Fare" button was already clicked; no need to press it again
+      const startCode = document.getElementById("startStation").value;
+      const endCode = document.getElementById("endStation").value;
+
+      if (startCode === endCode) {
+        return;
+      }
+
+      const startIndex = ginzaStations.findIndex(st => st.code === startCode);
+      const endIndex = ginzaStations.findIndex(st => st.code === endCode);
+
+      if (startIndex === -1 || endIndex === -1) {
+        return;
+      }
+
+      const stops = Math.abs(endIndex - startIndex);
+      const distance = Math.round((stops / segments) * lineLengthKm * 10) / 10;
+      const baseFare = getBaseFare(distance);
+      const fareInfo = applyDiscount(baseFare, currentDiscountRate);
+
+      const startName = ginzaStations[startIndex].name;
+      const endName = ginzaStations[endIndex].name;
+
+      showResult(startName, startCode, endName, endCode, distance, baseFare, fareInfo);
+    }
+
+    populateStationSelects(); // Just loads all the dropdown options
+  </script>
+</body>
+</html> <!--Code is done now :)-->
