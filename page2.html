@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tokyo Jujutsu: Navigation Service Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Google Sans', sans-serif;
+      background-image: url('https://miro.medium.com/0*Ig2a1abnTQ1gIlog');
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 700px;
+      width: 100%;
+    }
+    .profile-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #676767;
+    }
+    footer {
+      background-color: #222;
+      color: #ddd;
+      padding: 16px 0;
+      font-size: 14.5px;
+      margin-top: 32px;
+    }
+    .crimson-button {
+      background-color: #b22222;
+      color: white;
+      border-radius: 8px;
+    }
+    .button-hover-outline {
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .button-hover-outline:hover {
+      border-color: #b22222;
+    }
+    header {
+      background-color: #b22222;
+      color: white;
+      padding: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Tokyo Jujutsu Navigation</a>
+        <ul class="navbar-nav ms-auto"> <!--Opens the unordered list!-->
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li> <!--Sends you to the home page (index)-->
+          <li class="nav-item"><a class="nav-link" href="index.html#fareCalculator">Fare Matrix</a></li> <!--Makes you scroll down to the Fare Matrix section-->
+          <li class="nav-item"><a class="nav-link" href="https://www.tokyometro.jp/lang_en/station/line_ginza/index.html">Schedule</a></li> <!--Sends you to the schedule page (the actual one from the official Tokyo Metro)-->
+          <li class="nav-item"><a class="nav-link" href="https://www.tokyometro.jp/lang_en/support/index.html">Help</a></li> <!--Sends you to the inquiries page of the actual Tokyo Metro-->
+          <li class="nav-item"><a class="nav-link btn crimson-button button-hover-outline ms-lg-2" href="page2.html">Create Account</a></li> <!--Sends you to page 2 (create account page)-->
+        </ul> <!--Closes the unordered list!-->
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <h1 class="mb-2">Tokyo Jujutsu Navigation Registration</h1>
+      <p class="mb-0">
+        Register your account to begin using the navigation service.
+      </p>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="card shadow">
+      <div class="card-body">
+        <h1 class="text-center mb-3">Tokyo Jujutsu Solutions, Inc.</h1>
+        <h2 class="h5 text-center mb-4">Navigation Service Registration Form</h2>
+
+        <details class="ontoggle">
+          <summary>Instructions</summary>
+          Please fill out the registration form below and upload a profile picture to begin using Tokyo Jujutsu Navigation.
+          <br>Click <strong>"Create Account"</strong> when you are done.
+        </details>
+
+        <br>
+
+        <div class="mb-3 text-center">
+          <img id="profilePreview" src="https://cdn.vectorstock.com/i/500p/71/90/blank-avatar-placeholder-icon-vector-30257190.jpg" alt="Profile preview" class="profile-preview mb-2 d-block mx-auto"> <!--Placeholder image-->
+          <div>
+            <label for="profilePic" class="form-label d-block">Sorcerer Profile</label>
+            <input type="file" class="form-control d-block mx-auto" id="profilePic" accept="image/*">
+          </div>
+        </div>
+
+        <form id="registrationForm">
+          <div class="row">
+            <div class="col-lg-6 mb-3">
+              <label for="firstName" class="form-label">First Name</label>
+              <input type="text" class="form-control" id="firstName" required placeholder="eg. Itadori">
+            </div>
+            <div class="col-lg-6 mb-3">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="lastName" required placeholder="eg. Yuji">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-4 mb-3">
+              <label for="age" class="form-label">Age</label>
+              <input type="number" class="form-control" id="age" min="1" required placeholder="eg. 29">
+            </div>
+            <div class="col-lg-4 mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" required placeholder="090-1234-5678">
+            </div>
+            <div class="col-lg-4 mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" required placeholder="notsukuna@jujumail.com">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6 mb-3">
+              <label for="titles" class="form-label">Primary Duty on the Network</label>
+              <input type="text" class="form-control" id="titles" required placeholder="eg. Bodyguard, Passenger Support, etc.">
+            </div>
+            <div class="col-lg-6 mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" required placeholder="eg. shibuyaincident">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6 mb-3">
+              <label for="cursedTechnique" class="form-label">Cursed Technique/Trait</label>
+              <input type="text" class="form-control" id="cursedTechnique" required placeholder="eg. Limitless, Ten Shadows, etc.">
+            </div>
+            <div class="col-lg-6 mb-3">
+              <label for="cursedTools" class="form-label">Cursed Tool(s)</label>
+              <input type="text" class="form-control" id="cursedTools" required placeholder="eg. Split Soul Katana, Jet Black, etc.">
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+            <label class="form-check-label" for="termsCheck">
+              I agree to the <a style="color: #b22222;" href="https://drive.google.com/file/d/1AFNpE3BGoMRIl9LjGw1B_2IBWkf-0Oi9/view">Terms and Conditions</a>.
+            </label>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="createBtn" class="btn crimson-button button-hover-outline">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    const profileInput = document.getElementById("profilePic"); // Gets the profile picture input
+    const profilePreview = document.getElementById("profilePreview");
+
+    profileInput.addEventListener("change", function () { // Uses an EventListener to check when the image is changed, and gives an alert and replaces the placeholder with the image uploaded
+      if (profileInput.files && profileInput.files[0]) {
+        const file = profileInput.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          profilePreview.src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+        alert("Profile picture has been uploaded!");
+      }
+    });
+
+    const form = document.getElementById("registrationForm"); // Form constant = the actual form
+
+    form.addEventListener("submit", function (event) { // Uses an EventListener to detect when the user submits
+    event.preventDefault(); // Stops page from reloading
+    window.location.href = "page3.html"; // Sends the user to page 3 (confirmation page)
+    });
+
+    const cancelBtn = document.getElementById("cancelBtn"); // Connects the cancelBtn constant to the actual Cancel button
+
+    cancelBtn.addEventListener("click", function () { // Uses an EventListener to check when the Cancel button is clicked
+      document.getElementById("registrationForm").reset(); // Resets form
+      profilePreview.src = "https://cdn.vectorstock.com/i/500p/71/90/blank-avatar-placeholder-icon-vector-30257190.jpg"; // Replaces the image with the placeholder
+      alert("Form has been cleared."); // Gives an alert telling the user that the form has been cleared
+    });
+  </script>
+
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between">
+      <div>
+        <div><strong>Developed by:</strong> Carlos Borromeo, Philip Ponce, & Princess Schwab</div>
+        <div><strong>Grade & Section:</strong> 9 - Topaz</div>
+      </div>
+      <div class="mt-2 mt-md-0">
+        <div><strong>Source:</strong> Tokyo Metro – Ginza Line and Regular Tickets, W3Schools</div>
+        <a href="https://docs.google.com/document/d/11bVhztiSk-hakE4X07wRCpIgcl5mDJ3oifh3dge8uK8/edit?usp=sharing" class="link-light" target="_blank" rel="noopener">
+          Sources
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
